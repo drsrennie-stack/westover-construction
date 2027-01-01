@@ -56,7 +56,7 @@ window.BRAD = {
     ]
   ],
   "size": "One job a day, in one place",
-  "jobs": "I do one job a day, in one place, so your project gets my whole day. The land doesn't have to be big. Half an acre can be a full day of work.",
+  "jobs": "I do one job a day, in one place, and I don't do half days. You have me for the full 8 hours, so if the main job gets done early, put me to work on something else on your land. Your land doesn't have to be big. Half an acre can be a full day of work.",
   "cost": [
     "Starting at $1,200, you get me, my machine and a full 8-hour day on your property. Transportation is $5 a mile.",
     "The $1,200 is for easy ground, at $150 an hour. Rough ground can reach $350 an hour, and very rocky ground a little more. The hardest days top out around $4,500.",
