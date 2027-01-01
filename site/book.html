@@ -7,13 +7,14 @@
 <meta name="description" content="Pick the work, a day and a time. The page writes the message and you send it to Brad.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Message Brad to book">
-<meta property="og:image" content="https://drsrennie-stack.github.io/theradicaltable/westover/img/share.jpg">
+<meta property="og:image" content="img/share.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<aside class="draft" id="draft" aria-label="Draft note" hidden><p>Draft for Brad to look over.</p></aside>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" target="_top" aria-label="Westover Construction, Land Improvement, home"><img class="w" src="img/scene-light.webp" alt="" width="636" height="327"><img class="n" src="img/fullname-light.webp" alt="" width="812" height="275"></a>
   <span data-call></span>
@@ -26,7 +27,7 @@
     <form id="form" novalidate>
       <fieldset aria-describedby="svc-e"><legend>What do you need? <span class="opt">(check all that fit)</span></legend><div class="pick" id="svc"></div><div class="acres" id="acres"></div><p class="err" id="svc-e"></p></fieldset>
       <fieldset><legend>What's the land like? <span class="opt">(check all that fit)</span></legend><div class="pick big3 land" id="land"></div></fieldset>
-      <section class="ball" aria-labelledby="ball-h"><h2 id="ball-h">Your ballpark</h2><div role="status"><p class="price" id="price"></p><p id="ball"></p></div><div id="more-row" class="more" hidden><label class="lab" for="more">What else could I do on your land that day? <span class="opt">(optional)</span></label><textarea class="t" id="more" rows="2" aria-describedby="more-h"></textarea><p id="more-h">Like clear a trail, take out brush or level a spot</p></div><p id="ball-n"></p></section>
+      <section class="ball" aria-labelledby="ball-h"><h2 id="ball-h">Your estimate</h2><div role="status"><p class="price" id="price"></p><p id="ball"></p></div><div id="more-row" class="more" hidden><label class="lab" for="more">What else could I do on your land that day? <span class="opt">(optional)</span></label><textarea class="t" id="more" rows="2" aria-describedby="more-h"></textarea><p id="more-h">Like clear a trail, take out brush or level a spot</p></div><p id="ball-n"></p></section>
       <fieldset aria-describedby="when-e"><legend>Pick a day and time</legend>
         <div class="cal">
           <div class="month">

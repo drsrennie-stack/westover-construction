@@ -109,7 +109,7 @@
   function more() { return roomy() ? v('more') : ''; }
   function text() {
     var g = guess(), jobs = picked('svc').map(function (j) { var a = acresFor(j); return j + (a ? ' (' + a + (a === 1 ? ' acre)' : ' acres)') : ''); });
-    return 'Hi Brad, this is ' + (v('name') || '(your name)') + '.\nI need: ' + (jobs.join(', ') || '(pick a job)') + (land().length ? '\nLand: ' + land().join(', ') : '') + (g ? '\nBallpark from your page: ' + g.text + ', ' + length(g.days) + ', plus $5 a mile' : '') + (more() ? '\nIf there is time: ' + more() : '') + '\nWhere: ' + (v('town') || '(town or road)') + '\nDay: ' + (day instanceof Date ? long(day) : day || '(pick a day)') + '\nTime: ' + (on('time') || '(pick a time)') + (v('tel') ? '\nPhone: ' + v('tel') : '') + (v('note') ? '\nNote: ' + v('note') : '');
+    return 'Hi Brad, this is ' + (v('name') || '(your name)') + '.\nI need: ' + (jobs.join(', ') || '(pick a job)') + (land().length ? '\nLand: ' + land().join(', ') : '') + (g ? '\nEstimate from your page: ' + g.text + ', ' + length(g.days) + ', plus $5 a mile' : '') + (more() ? '\nIf there is time: ' + more() : '') + '\nWhere: ' + (v('town') || '(town or road)') + '\nDay: ' + (day instanceof Date ? long(day) : day || '(pick a day)') + '\nTime: ' + (on('time') || '(pick a time)') + (v('tel') ? '\nPhone: ' + v('tel') : '') + (v('note') ? '\nNote: ' + v('note') : '');
   }
   function put(id, t) { if ($(id).textContent !== t) $(id).textContent = t; }
   function show() {
