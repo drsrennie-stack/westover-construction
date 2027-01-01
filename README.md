@@ -6,7 +6,8 @@ Storage for Brad Westover's own future website.
 - `site/brad.js` holds his services, prices, hours, photos and links.
 - `logos/` holds his logo files for the web and Facebook.
 - `app/` is a copy of Westover Jobs, the desktop app Brad uses to record his jobs. It holds no customer information.
-- `print/` holds his business card (PDF, front and back), a 7 x 10 inch QR flyer and the QR code by itself.
+- `print/` holds his business card (PDF, front and back), a 7 x 10 inch QR flyer, the QR code by itself and a still ad for Facebook.
+- `card/` is the page that shows Brad his business card.
 - `welcome/` holds the welcome video and post for Facebook.
 - `compliance-notes.md` is the accessibility record.
 
