@@ -34,7 +34,7 @@
   function guess() {
     var jobs = picked('svc'), acres = jobs.reduce(function (n, j) { return n + acresFor(j); }, 0);
     if (!acres) return null;
-    var g = window.estimate(B.rates, acres, land()); g.other = jobs.filter(function (j) { return B.byAcre.indexOf(j) < 0; }); g.blank = jobs.filter(function (j) { return B.byAcre.indexOf(j) > -1 && !acresFor(j); }); g.text = money(g.price[0]) + ' to ' + money(g.price[1]); return g;
+    var g = window.estimate(B.rates, acres, land()); g.other = jobs.filter(function (j) { return B.byAcre.indexOf(j) < 0; }); g.blank = jobs.filter(function (j) { return B.byAcre.indexOf(j) > -1 && !acresFor(j); }); g.text = g.price.map(money).join(' to '); return g;
   }
   function land() { return picked('land'); }
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -104,9 +104,12 @@
 
   function on(n) { var c = document.querySelector('input[name=' + n + ']:checked'); return c ? c.value : ''; }
   function v(i) { return $(i).value.trim(); }
+  // the box for other work shows when the job is small, or is one Brad prices after he sees it
+  function roomy() { var g = guess(), jobs = picked('svc'); return g ? !g.fills : jobs.length > 0 && !jobs.some(function (j) { return B.byAcre.indexOf(j) > -1; }); }
+  function more() { return roomy() ? v('more') : ''; }
   function text() {
     var g = guess(), jobs = picked('svc').map(function (j) { var a = acresFor(j); return j + (a ? ' (' + a + (a === 1 ? ' acre)' : ' acres)') : ''); });
-    return 'Hi Brad, this is ' + (v('name') || '(your name)') + '.\nI need: ' + (jobs.join(', ') || '(pick a job)') + (land().length ? '\nLand: ' + land().join(', ') : '') + (g ? '\nBallpark from your page: ' + g.text + ', ' + length(g.days) + ', plus $5 a mile' : '') + '\nWhere: ' + (v('town') || '(town or road)') + '\nDay: ' + (day instanceof Date ? long(day) : day || '(pick a day)') + '\nTime: ' + (on('time') || '(pick a time)') + (v('tel') ? '\nPhone: ' + v('tel') : '') + (v('note') ? '\nNote: ' + v('note') : '');
+    return 'Hi Brad, this is ' + (v('name') || '(your name)') + '.\nI need: ' + (jobs.join(', ') || '(pick a job)') + (land().length ? '\nLand: ' + land().join(', ') : '') + (g ? '\nBallpark from your page: ' + g.text + ', ' + length(g.days) + ', plus $5 a mile' : '') + (more() ? '\nIf there is time: ' + more() : '') + '\nWhere: ' + (v('town') || '(town or road)') + '\nDay: ' + (day instanceof Date ? long(day) : day || '(pick a day)') + '\nTime: ' + (on('time') || '(pick a time)') + (v('tel') ? '\nPhone: ' + v('tel') : '') + (v('note') ? '\nNote: ' + v('note') : '');
   }
   function put(id, t) { if ($(id).textContent !== t) $(id).textContent = t; }
   function show() {
@@ -114,7 +117,7 @@
     B.byAcre.forEach(function (n, i) { $('acre-row' + i).hidden = jobs.indexOf(n) < 0; });
     put('msg', text()); put('price', g ? g.text + ', plus travel' : '');
     if (g) {
-      why = 'About ' + length(g.days) + ' of work, ' + B.rates.hoursInDay.join(' to ') + ' hours a day, at ' + money(g.hour) + ' an hour. Travel is $5 a mile.';
+      why = !g.fills ? 'That is one full ' + B.rates.hoursInDay[0] + '-hour day with me and my machine, at ' + money(g.hour) + ' an hour. Travel is $5 a mile.' : 'About ' + length(g.days) + ' of work, ' + B.rates.hoursInDay.join(' to ') + ' hours a day, at ' + money(g.hour) + ' an hour. Travel is $5 a mile.';
       if (land().length) why += ' Easy ground is ' + money(B.rates.easyHour) + ' an hour. Yours is more because of the ' + list(land()) + '.';
       if (acresFor('Food plots')) why += ' ' + B.plotTip;
       if (g.blank.length) why += ' Add the acres for ' + list(g.blank).toLowerCase() + ' to count that too.';
@@ -122,7 +125,7 @@
       if (g.days > 5) why += ' ' + B.bigTip;
       if (!g.fills) why += ' ' + B.smallTip;
     } else why = jobs.length && !jobs.some(function (j) { return B.byAcre.indexOf(j) > -1; }) ? B.noAcres : B.ballpark;
-    put('ball', why);
+    put('ball', why); $('more-row').hidden = !roomy();
     if (jobs.length) put('svc-e', '');
   }
   $('form').addEventListener('input', function (e) { show(); clearWhen(); $('done').hidden = true; if (e.target.id && $(e.target.id + '-e') && v(e.target.id)) { e.target.removeAttribute('aria-invalid'); $(e.target.id + '-e').textContent = ''; } });
@@ -137,7 +140,7 @@
     var g = guess(), from = ''; try { from = sessionStorage.getItem('from') || ''; } catch (e) { /* storage is off */ }
     var acres = picked('svc').filter(acresFor).map(function (j) { return j + ' ' + acresFor(j); }).join(', ');
     try {
-      fetch(B.tracker, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ id: id, website: v('website'), from: from, name: v('name'), town: v('town'), phone: v('tel'), jobs: picked('svc').join(', '), acres: acres && acres + ' acres', land: land().join(', '), ballpark: g ? g.text : '', day: (day instanceof Date ? long(day) : day) + ', ' + on('time'), note: v('note') }) }).catch(function () { /* the message still works */ });
+      fetch(B.tracker, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ id: id, website: v('website'), from: from, name: v('name'), town: v('town'), phone: v('tel'), jobs: picked('svc').join(', '), acres: acres && acres + ' acres', land: land().join(', '), ballpark: g ? g.text : '', day: (day instanceof Date ? long(day) : day) + ', ' + on('time'), note: (more() ? 'If there is time: ' + more() + (v('note') ? '. ' : '') : '') + v('note') }) }).catch(function () { /* the message still works */ });
     } catch (e) { /* the message still works */ }
   }
 

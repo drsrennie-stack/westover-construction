@@ -147,11 +147,11 @@ window.BRAD = {
     "Clearing",
     "Food plots"
   ],
-  "ballpark": "Jobs start at $1,200 for the day, plus $5 a mile for transportation. Add your acres and check what your land is like to see a range.",
-  "noAcres": "I price trails, grading and other work after I see it. Jobs start at $1,200 for the day, plus $5 a mile for transportation.",
+  "ballpark": "Jobs start at $1,200 for a full 8-hour day, plus $5 a mile for transportation. Add your acres and check what your land is like to see a price.",
+  "noAcres": "I price trails, grading and other work after I see it. Every job starts at $1,200 for a full 8-hour day, plus $5 a mile for transportation. I don't do half days, so a small job starts at $1,200 too. To get the most for your money, list other work below. I'll fit in what I can.",
   "ballparkNote": "Many things go into the price, so this is only an estimate, not a quote. I can give you a better one once I have more details. We'll agree on the price after I see your land, before I start. Chainsaw work by hand is priced separately.",
   "bigTip": "This is a big job, so I need to see the land before you count on this number.",
-  "smallTip": "This may not fill a day, and I do one job a day. Is there other work on your land I could do while I'm there? Add it above.",
+  "smallTip": "Your job may not fill the day. I don't do half days, so a small job still costs the full day. To get the most for your money, list other work below. I'll fit in what I can.",
   "photos": [
     [
       "patio",
